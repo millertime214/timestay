@@ -190,9 +190,9 @@ class RoomBookingController extends Controller
         // delete previous invoice from local storage
         if (
             !is_null($bookingInfo->invoice) &&
-            file_exists(public_path('assets/invoices/rooms/') . $bookingInfo->invoice)
+            file_exists(public_path('assets/file/invoices/room/') . $bookingInfo->invoice)
         ) {
-            @unlink(public_path('assets/invoices/rooms/') . $bookingInfo->invoice);
+            @unlink(public_path('assets/file/invoices/room/') . $bookingInfo->invoice);
         }
 
         // then, generate an invoice in pdf format

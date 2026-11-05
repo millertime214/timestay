@@ -88,6 +88,9 @@
             {{ $availability && $availability['open'] && $availability['close']
                 ? __('No remaining time slots are available for this date.')
                 : __('Operating hours are not configured.') }}
+                <a class="btn btn-sm btn-primary radius-sm" href="{{ route('vendor.signup') }}">
+                    {{ __('Are you the Site owner? Register now') }}
+                </a>
         </div>
     @endif
     @else

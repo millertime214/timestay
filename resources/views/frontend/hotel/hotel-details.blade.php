@@ -460,7 +460,7 @@
                 <div class="lazy-container radius-md ratio ratio-21-8">
                     <div id="map"></div>
                 </div>
-                <h6 class="m-1">
+                <h6 class="m-2">
                               <a href="https://www.google.com/maps/dir/?api=1&destination={{ $hotel->latitude }},{{ $hotel->longitude }}" target="_blank"
                                 title="{{ __('Link') }}">Get Directions</a>
                             </h6>
@@ -481,7 +481,7 @@
                   {{ __('Send your question directly to the Site vendor. They will reply to the email address you provide.') }}
                 </p>
               </div>
-              <div class="col-lg-12 pt-20">
+              <div class="col-md-12 pt-20">
                 <form action="{{ route('frontend.hotel.contact', ['id' => $hotel->id]) }}" method="POST"
                   id="siteContactForm">
                   @csrf

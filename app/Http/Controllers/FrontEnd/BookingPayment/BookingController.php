@@ -477,8 +477,10 @@ class BookingController extends Controller
     public function prepareMailForCustomer($bookingInfo)
     {
         // get the mail template info from db
+        $customerName = $bookingInfo->booking_name;
+
         $mailTemplate = MailTemplate::query()->where('mail_type', '=', 'room_booking')->first();
-        $mailData['subject'] = $mailTemplate->mail_subject;
+        $mailData['subject'] = $mailTemplate->mail_subject . ' '. $customerName;
         $mailBody = $mailTemplate->mail_body;
 
         // get the website title info from db
@@ -507,7 +509,7 @@ class BookingController extends Controller
     {
         // get the mail template info from db
         $mailTemplate = MailTemplate::query()->where('mail_type', '=', 'inform_vendor_about_room_booking')->first();
-        $mailData['subject'] = $mailTemplate->mail_subject;
+        $mailData['subject'] = $mailTemplate->mail_subject . ' '. $bookingInfo->booking_name;
         $mailBody = $mailTemplate->mail_body;
 
         // get the website title info from db

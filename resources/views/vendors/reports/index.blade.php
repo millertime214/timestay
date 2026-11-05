@@ -84,7 +84,21 @@
   </div>
 
   <div class="row">
-    <div class="col-lg-6"><div class="card"><div class="card-header"><div class="card-title">{{ __('Booking Types') }}</div></div><div class="card-body table-responsive"><table class="table table-striped"><thead><tr><th>{{ __('Type') }}</th><th>{{ __('Bookings') }}</th><th>{{ __('Paid Sales') }}</th></tr></thead><tbody>
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">{{ __('Booking Types') }}</div>
+        </div>
+        <div class="card-body table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>{{ __('Type') }}</th>
+                <th>{{ __('Bookings') }}</th>
+                <th>{{ __('Paid Sales') }}</th>
+              </tr>
+            </thead>
+            <tbody>
       @forelse ($classifications as $row)<tr><td>{{ __(ucwords(str_replace('_', ' ', $row->label))) }}</td><td>{{ $row->booking_count }}</td><td>{{ symbolPrice($row->total) }}</td></tr>@empty<tr><td colspan="3" class="text-center">{{ __('No booking data found.') }}</td></tr>@endforelse
     </tbody></table></div></div></div>
     <div class="col-lg-6"><div class="card"><div class="card-header"><div class="card-title">{{ __('Daily Paid Sales') }}</div></div><div class="card-body table-responsive"><table class="table table-striped"><thead><tr><th>{{ __('Date') }}</th><th>{{ __('Bookings') }}</th><th>{{ __('Sales') }}</th></tr></thead><tbody>
@@ -93,11 +107,44 @@
   </div>
 
   <div class="card"><div class="card-header"><div class="card-title">{{ __('Booking Sales Ledger') }}</div></div><div class="card-body table-responsive">
-    <table class="table table-striped"><thead><tr><th>{{ __('Booking No.') }}</th><th>{{ __('Court') }}</th><th>{{ __('Schedule') }}</th><th>{{ __('Customer') }}</th><th>{{ __('Type') }}</th><th>{{ __('Payment') }}</th><th>{{ __('Amount') }}</th></tr></thead><tbody>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>{{ __('Booking No.') }}</th>
+          <th>{{ __('Court') }}</th>
+          <th>{{ __('Schedule') }}</th>
+          <th>{{ __('Customer') }}</th>
+          <th>{{ __('Type') }}</th>
+          <th>{{ __('Payment') }}</th>
+          <th>{{ __('Amount') }}</th>
+        </tr>
+      </thead>
+      <tbody>
       @forelse ($bookings as $booking)
         @php($courtContent = $booking->hotelRoom?->room_content?->first())
-        <tr><td>#{{ $booking->order_number }}</td><td>{{ $courtContent->title ?? __('Deleted Court') }}</td><td>{{ Carbon\Carbon::parse($booking->check_in_date)->format('M d, Y') }} {{ Carbon\Carbon::parse($booking->check_in_time)->format($settings->time_format == 24 ? 'H:i' : 'h:i A') }}<br><small>{{ $booking->hour }} {{ __('hours') }}</small></td><td>{{ $booking->booking_name }}</td><td>{{ __(ucwords(str_replace('_', ' ', $booking->classification ?: 'private'))) }}</td><td><span class="badge badge-{{ $booking->payment_status == 1 ? 'success' : ($booking->payment_status == 0 ? 'warning' : 'danger') }}">{{ $booking->payment_status == 1 ? __('Paid') : ($booking->payment_status == 0 ? __('Pending') : __('Rejected')) }}</span><br><small>{{ __($booking->payment_method) }}</small></td><td>{{ symbolPrice($booking->grand_total) }}</td></tr>
-      @empty<tr><td colspan="7" class="text-center">{{ __('No bookings found for the selected filters.') }}</td></tr>@endforelse
-    </tbody></table>
+        <tr>
+          <td>#{{ $booking->order_number }}</td>
+          <td>{{ $courtContent->title ?? __('Deleted Court') }}</td>
+          <td>{{ Carbon\Carbon::parse($booking->check_in_date)->format('M d, Y') }} {{ Carbon\Carbon::parse($booking->check_in_time)->format($settings->time_format == 24 ? 'H:i' : 'h:i A') }}<br><small>{{ $booking->hour }} {{ __('hours') }}</small></td>
+          <td>{{ $booking->booking_name }}</td>
+          <td>{{ __(ucwords(str_replace('_', ' ', $booking->classification ?: 'private'))) }}</td>
+          <td>
+            <span class="badge badge-{{ $booking->payment_status == 1 ? 'success' : ($booking->payment_status == 0 ? 'warning' : 'danger') }}">
+              {{ $booking->payment_status == 1 ? __('Paid') : ($booking->payment_status == 0 ? __('Pending') : __('Rejected')) }}
+            </span>
+            <br>
+            <small>{{ __($booking->payment_method) }}</small>
+          </td>
+          <td>{{ symbolPrice($booking->grand_total) }}</td>
+        </tr>
+      @empty
+        <tr>
+          <td colspan="7" class="text-center">
+            {{ __('No bookings found for the selected filters.') }}
+          </td>
+        </tr>
+      @endforelse
+    </tbody>
+  </table>
   </div><div class="card-footer">{{ $bookings->links() }}</div></div>
 @endsection

@@ -280,9 +280,11 @@
                             <li class="icon-start location mb-2 font-sm">
                               <i class="fal fa-map-marker-alt"></i>
                               <span>
-                                {{ @$city }}@if (@$State)
+                                {{ @$city }}
+                                @if (@$State)
                                   , {{ $State }}
-                                  @endif @if (@$country)
+                                  @endif
+                                   @if (@$country)
                                     , {{ $country }}
                                   @endif
                               </span>

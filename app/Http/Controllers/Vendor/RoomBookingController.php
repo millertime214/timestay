@@ -102,7 +102,7 @@ class RoomBookingController extends Controller
             );
         });
 
-        if ($statusChanged && $booking && (int) $booking->payment_status === 1 && !$booking->invoice) {
+        if ($statusChanged && $booking && (int) $booking->payment_status === 1) {
             $bookingProcess = new BookingController();
             $invoice = $bookingProcess->generateInvoice($booking);
             $booking->update(['invoice' => $invoice]);
@@ -1057,6 +1057,14 @@ class RoomBookingController extends Controller
                     'after_balance' => null,
                 ]
             );
+        }
+
+        // Keep the generated invoice in sync with vendor booking edits,
+        // especially when the payment status changes from unpaid to paid.
+        if ($booking->invoice || (int) $booking->payment_status === 1) {
+            $bookingProcess = new BookingController();
+            $invoice = $bookingProcess->generateInvoice($booking->fresh());
+            $booking->update(['invoice' => $invoice]);
         }
 
         Session::flash('success', __('Booking information has been updated') . '!');

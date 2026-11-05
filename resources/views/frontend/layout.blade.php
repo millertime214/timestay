@@ -6,14 +6,33 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="MilesIdea">
-  <meta name="keywords" content="@yield('metaKeywords')">
-  <meta name="description" content="@yield('metaDescription')">
-  <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <meta property="og:title" content="Courts @ Dinksite" />
+
+  @hasSection('metaKeywords')
+    <meta name="keywords" content="@yield('metaKeywords')">
+    <meta name="description" content="@yield('metaDescription')">
+@elseif(isset($hotel->title))
+    <meta name="keywords" content="{{ $hotel->title }} pickleball courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete city,pickleball courts near you,pickleball courts dumaguete">
+      <meta name="description" content=" Discover {{ $hotel->title }} pickleball courts in Dumaguete City and book top-rated pickleball courts near you instantly. Reserve your spot, join pickleball open play matches, and elevate your game today!">
+    @else
+    <meta name="keywords" content="Find Courts, pickleball courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete">
+      <meta name="description" content="Discover pickleball courts in Dumaguete City and book top-rated pickleball courts near you instantly. Reserve your spot, join pickleball open play matches, and elevate your game today!">
+    @endif
+
+ 
   
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+   @if(isset($hotel->title))
+  <meta property="og:title" content="{{ $hotel->title }} @ Dinksite" />
+   @else
+  <meta property="og:title" content="Find Courts @ Dinksite" />
+   @endif
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dinksite.com" />
+  @if(isset($hotel->logo))
+       <meta property="og:image" content="{{ asset('assets/img/hotel/logo/' . $hotel->logo) }}" />
+  @else
   <meta property="og:image" content="{{ asset('assets/img/og-image.png') }}" />
+  @endif
   <meta property="og:site_name" content="{{ $websiteInfo->website_title }}" />
   <meta property="og:description" content="@yield('metaDescription')" />
   <link rel="canonical" href="https://dinksite.com" />
