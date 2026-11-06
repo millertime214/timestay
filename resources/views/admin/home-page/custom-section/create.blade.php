@@ -94,7 +94,7 @@
                         <option value="call_to_action_section">
                           {{ __('After Call to Action Section') }}
                         </option>
-                        @if ($themeVersion == 3)
+                        @if (in_array((int) $themeVersion, [3, 4], true))
                           <option value="benifit_section">
                             {{ __('After Benifit Section') }}
                           </option>

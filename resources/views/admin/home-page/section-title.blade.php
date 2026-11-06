@@ -110,7 +110,7 @@
                     </div>
 
                     <!-- Counter section -->
-                    @if ($settings->theme_version != 3)
+                    @if (!in_array((int) $settings->theme_version, [3, 4], true))
                       <div class="col-lg-12">
                         <h2 class="mt-3 text-warning">{{ __('Counter Section') }}</h2>
                         <hr>
@@ -139,7 +139,7 @@
                     @endif
 
                     <!-- testimonial section -->
-                    @if ($settings->theme_version == 3)
+                    @if (in_array((int) $settings->theme_version, [3, 4], true))
                       <div class="col-lg-12">
                         <h2 class="mt-3 text-warning">{{ __('Testimonial Section') }}</h2>
                         <hr>
@@ -201,7 +201,7 @@
                                 <p id="err_call_to_action_section_image" class="mt-2 mb-0 text-danger em"></p>
                               </div>
                             </div>
-                            @if ($settings->theme_version == 3)
+                            @if (in_array((int) $settings->theme_version, [3, 4], true))
                               <div class="col-lg-6">
                                 <div class="form-group">
                                   <label for="">{{ __('Inner Image') . '*' }}</label>
@@ -302,7 +302,7 @@
                       <h2 class="mt-3 text-warning">{{ __('Featured Section') }}</h2>
                       <hr>
                       <div class="row">
-                        <div class="col-lg-{{ $settings->theme_version != 3 ? 6 : 12 }}">
+                        <div class="col-lg-{{ !in_array((int) $settings->theme_version, [3, 4], true) ? 6 : 12 }}">
                           <div class="form-group">
                             <label for="">{{ __('Featured Section Title') . '*' }}</label>
                             <input type="text" class="form-control" name="featured_section_title"
@@ -310,7 +310,7 @@
                               placeholder="{{ __('Enter featured service section title') }}">
                           </div>
                         </div>
-                        @if ($settings->theme_version != 3)
+                        @if (!in_array((int) $settings->theme_version, [3, 4], true))
                           <div class="col-lg-6">
                             <label for="featured_section_text">{{ __('Text') }}</label>
                             <textarea id="featured_section_text" class="form-control" name="featured_section_text"
@@ -348,7 +348,7 @@
 
 
                     <!-- work process section -->
-                    @if ($settings->theme_version != 3)
+                    @if (!in_array((int) $settings->theme_version, [3, 4], true))
                       <div class="col-lg-12">
                         <h2 class="mt-3 text-warning">{{ __('Counter Section') }}</h2>
                         <hr>
@@ -368,7 +368,7 @@
 
 
                     <!-- Benifit section -->
-                    @if ($settings->theme_version == 3)
+                    @if (in_array((int) $settings->theme_version, [3, 4], true))
                       <div class="col-lg-12">
                         <h2 class="mt-3 text-warning">{{ __('Benifit Section') }}</h2>
                         <hr>

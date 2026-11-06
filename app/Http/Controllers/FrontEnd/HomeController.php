@@ -38,7 +38,7 @@ class HomeController extends Controller
     if ($themeVersion == 2) {
       $information['sliderInfos'] = $language->sliderInfo()->orderByDesc('id')->get();
     }
-    if ($themeVersion == 3 && $secInfo->benifit_section_status == 1) {
+    if (in_array((int) $themeVersion, [3, 4], true) && $secInfo->benifit_section_status == 1) {
       $information['benifits'] =  $language->benifits()->orderByDesc('id')->get();
     }
 
@@ -108,7 +108,7 @@ class HomeController extends Controller
         ->take(10)
         ->get();
     }
-    if ($themeVersion == 2 || $themeVersion == 3) {
+    if (in_array((int) $themeVersion, [2, 3, 4], true)) {
       $information['cities'] = City::has('hotel_city')->where('language_id', $language->id)->orderBy('updated_at', 'asc')->get();
     }
 
@@ -167,7 +167,7 @@ class HomeController extends Controller
       ->limit(6)
       ->get();
 
-    if ($themeVersion == 3) {
+    if (in_array((int) $themeVersion, [3, 4], true)) {
       $availabilityCardData = CourtDailyAvailability::cardData(
         $information['room_contents'],
         $request->input('checkInDates')
@@ -245,6 +245,8 @@ class HomeController extends Controller
       return view('frontend.home.index-v2', $information);
     } elseif ($themeVersion == 3) {
       return view('frontend.home.index-v3', $information);
+    } elseif ($themeVersion == 4) {
+      return view('frontend.home.index-v4', $information);
     }
   }
 

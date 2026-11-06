@@ -324,7 +324,7 @@
           </div>
         </div>
       </div>
-    @elseif ($themeVersion == 3)
+    @elseif (in_array((int) $themeVersion, [3, 4], true))
       <div class="counter-area counter-area_v1 py-4 bg-img bg-cover z-1"
         data-bg-img="{{ asset('assets/img/homepage/' . $images->counter_section_image) }}">
         <div class="overlay opacity-60"></div>

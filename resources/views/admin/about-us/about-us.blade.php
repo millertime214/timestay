@@ -73,7 +73,7 @@
                     </div>
 
                     <!-- Counter Image -->
-                    @if ($settings->theme_version == 3)
+                    @if (in_array((int) $settings->theme_version, [3, 4], true))
                       <div class="col-lg-12">
                         <div class="form-group">
                           <label for="">{{ __('Counter Image') . '*' }}</label>
@@ -155,7 +155,7 @@
                           <p id="err_button_url" class="mt-2 mb-0 text-danger em"></p>
                         </div>
                       </div>
-                      @if ($settings->theme_version == 3)
+                      @if (in_array((int) $settings->theme_version, [3, 4], true))
                         <div class="col-lg-12">
                           <div class="form-group">
                             <label for="">{{ __('Counter Section Video Link') }}</label>

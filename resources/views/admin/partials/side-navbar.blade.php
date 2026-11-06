@@ -1068,7 +1068,7 @@
                         </li>
                       @endif
 
-                      @if ($settings->theme_version == 3)
+                      @if (in_array((int) $settings->theme_version, [3, 4], true))
                         <li
                           class="{{ request()->routeIs('admin.pages.home_page.benifit_section') ? 'active' : '' }}">
                           <a
@@ -1155,7 +1155,7 @@
                         </div>
                       </li>
 
-                      @if ($settings->theme_version == 3)
+                      @if (in_array((int) $settings->theme_version, [3, 4], true))
                         <li class="{{ request()->routeIs('admin.pages.about_us.counter_section') ? 'active' : '' }}">
                           <a
                             href="{{ route('admin.pages.about_us.counter_section', ['language' => $defaultLang->code]) }}">
@@ -1214,7 +1214,7 @@
                           <span class="sub-item">{{ __('Testimonials') }}</span>
                         </a>
                       </li>
-                      @if ($settings->theme_version != 3)
+                      @if (!in_array((int) $settings->theme_version, [3, 4], true))
                         <li class="{{ request()->routeIs('admin.pages.counter_section') ? 'active' : '' }}">
                           <a href="{{ route('admin.pages.counter_section', ['language' => $defaultLang->code]) }}">
                             <span class="sub-item">{{ __('Counters') }}</span>

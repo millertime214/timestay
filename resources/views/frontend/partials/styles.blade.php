@@ -42,6 +42,9 @@
 <link rel="stylesheet" href="{{ asset('assets/front/css/style.css') }}">
 <!-- Responsive CSS -->
 <link rel="stylesheet" href="{{ asset('assets/front/css/responsive.css') }}">
+@if ((int) $basicInfo->theme_version === 4 && request()->routeIs('index'))
+  <link rel="stylesheet" href="{{ asset('assets/front/css/home-metro.css') }}">
+@endif
 
 {{-- rtl css are goes here --}}
 @if ($currentLanguageInfo->direction == 1)

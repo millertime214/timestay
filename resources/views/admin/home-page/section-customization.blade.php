@@ -82,7 +82,7 @@
                     <p class="mb-0 text-danger">{{ $message }}</p>
                   @enderror
                 </div>
-                @if ($settings->theme_version == 3)
+                @if (in_array((int) $settings->theme_version, [3, 4], true))
                   <div class="form-group">
                     <label>{{ __('Benifit Section Status') }}</label>
                     <div class="selectgroup w-100">
@@ -123,7 +123,7 @@
                     <p class="mb-0 text-danger">{{ $message }}</p>
                   @enderror
                 </div>
-                @if ($settings->theme_version != 3)
+                @if (!in_array((int) $settings->theme_version, [3, 4], true))
                   <div class="form-group">
                     <label>{{ __('Counter Section Status') }}</label>
                     <div class="selectgroup w-100">

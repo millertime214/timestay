@@ -170,7 +170,7 @@ class BasicController extends Controller
     public function updateThemeAndHome(Request $request)
     {
         $rules = [
-            'theme_version' => 'required|numeric'
+            'theme_version' => 'required|integer|in:1,2,3,4'
         ];
 
         $validator = Validator::make($request->all(), $rules);
@@ -951,7 +951,7 @@ class BasicController extends Controller
             'base_currency_text_position' => 'required|max:255',
             'base_currency_rate' => 'required|numeric',
             'primary_color' => 'required',
-            'theme_version' => 'required',
+            'theme_version' => 'required|integer|in:1,2,3,4',
         ];
 
         if (!$request->filled('logo') && is_null($data->logo)) {

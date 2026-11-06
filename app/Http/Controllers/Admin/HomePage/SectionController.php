@@ -165,7 +165,7 @@ class SectionController extends Controller
 
         $rules = [
 
-            'hero_section_title' => in_array($themeInfo->theme_version, [1, 3])
+            'hero_section_title' => in_array((int) $themeInfo->theme_version, [1, 3, 4], true)
                 ? 'required|string|max:255'
                 : '',
             'city_section_title' => 'required|max:255',

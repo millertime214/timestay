@@ -132,7 +132,7 @@
                     <div class="product-default product-default-style-2 border radius-md mb-25  border-primary featured">
                       <figure class="product_img">
                         <a href="{{ route('frontend.room.details', ['slug' => $room->slug, 'id' => $room->id]) }}"
-                          target="_self" title="{{ __('Link') }}" class="lazy-container ratio ratio-2-3 radius-sm">
+                          target="_self" title="{{ __('Link') }}" class="lazy-container ratio ratio-2-3">
                           <img class="lazyload" src="{{ asset('assets/img/room/featureImage/' . $room->feature_image) }}"
                             alt="{{ __('Room Image') }}">
                         </a>
@@ -279,7 +279,7 @@
                     <div class="product-default product-default-style-2 border radius-md mb-25">
                       <figure class="product_img">
                         <a href="{{ route('frontend.room.details', ['slug' => $room->slug, 'id' => $room->id]) }}"
-                          target="_self" title="{{ __('Link') }}" class="lazy-container ratio ratio-2-3 radius-sm">
+                          target="_self" title="{{ __('Link') }}" class="lazy-container ratio ratio-2-3">
                           <img class="lazyload"
                             src="{{ asset('assets/img/room/featureImage/' . $room->feature_image) }}"
                             alt="{{ __('Room Image') }}">

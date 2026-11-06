@@ -194,6 +194,20 @@
                         </figure>
                       </label>
                     </div>
+                    <div class="col-md-3">
+                      <label class="imagecheck w-100">
+                        <input name="theme_version" type="radio" value="4" class="imagecheck-input"
+                          {{ $data->theme_version == 4 ? 'checked' : '' }}>
+                        <figure class="imagecheck-figure position-relative">
+                          <img src="{{ asset('assets/img/themes/3.png') }}" alt="{{ __('Metro / Magazine homepage') }}"
+                            class="imagecheck-image">
+                          <figcaption class="position-absolute px-3 py-2 text-white font-weight-bold"
+                            style="right:0;bottom:0;left:0;background:rgba(20,24,31,.88)">
+                            {{ __('Metro / Magazine') }}
+                          </figcaption>
+                        </figure>
+                      </label>
+                    </div>
                     @if ($errors->has('theme_version'))
                       <p class="mb-0 ml-3 text-danger">{{ $errors->first('theme_version') }}</p>
                     @endif

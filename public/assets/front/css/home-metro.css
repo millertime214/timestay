@@ -1,0 +1,147 @@
+/* Metro / Magazine homepage (theme version 4) */
+.theme-version-4 {
+  background: #f3f1ec;
+  color: #20242b;
+}
+
+.theme-version-4 .hero-banner_v3 .hero-wrapper {
+  min-height: 620px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 150px 0 120px;
+}
+
+.theme-version-4 .hero-banner_v3 .hero-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 17, 22, .92) 0%, rgba(13, 17, 22, .56) 48%, rgba(13, 17, 22, .1) 100%);
+}
+
+.theme-version-4 .hero-banner_v3 .banner-content {
+  position: relative;
+  max-width: 780px;
+  padding-left: 32px;
+  border-left: 8px solid var(--color-primary);
+}
+
+.theme-version-4 .hero-banner_v3 .banner-content .title {
+  max-width: 740px;
+  font-size: clamp(2.7rem, 6vw, 5.75rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+
+.theme-version-4 .hero-banner_v3 .banner-content .text {
+  max-width: 620px;
+  font-size: 1.1rem;
+}
+
+.theme-version-4 .hero-banner_v3 .hero-bottom {
+  position: relative;
+  z-index: 3;
+  margin-top: -68px;
+}
+
+.theme-version-4 .banner-filter-form .form-wrapper {
+  background: #fff;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 70px rgba(21, 24, 29, .16);
+}
+
+.theme-version-4 .banner-filter-form .grid .item:not(:last-child) {
+  border-right: 1px solid #e4e1db;
+}
+
+.theme-version-4 .section-title .title,
+.theme-version-4 .section-title h1,
+.theme-version-4 .section-title h2 {
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+
+.theme-version-4 .category-area_v3 .swiper-wrapper {
+  align-items: stretch;
+}
+
+.theme-version-4 .category-area_v3 .swiper-slide:nth-child(3n + 1) .card_img {
+  transform: translateY(18px);
+}
+
+.theme-version-4 .category-area_v3 .card_img,
+.theme-version-4 .category-area_v3 .card_img .radius-md,
+.theme-version-4 .category-area_v3 .card_img img {
+  border-radius: 0 !important;
+}
+
+.theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child {
+  width: 66.666667%;
+}
+
+.theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child .product-default {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+  min-height: 100%;
+}
+
+.theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child .product_img,
+.theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child .product_img > .lazy-container {
+  height: 100%;
+}
+
+.theme-version-4 .product-default,
+.theme-version-4 .product-default .product_img,
+.theme-version-4 .product-default .radius-sm,
+.theme-version-4 .product-default.radius-md {
+  border-radius: 0 !important;
+}
+
+.theme-version-4 .product-default {
+  background: #fff;
+  border: 0 !important;
+  box-shadow: 0 14px 42px rgba(31, 35, 40, .08);
+}
+
+.theme-version-4 .product-default:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 52px rgba(31, 35, 40, .14);
+}
+
+@media (max-width: 1199px) {
+  .theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child {
+    width: 50%;
+  }
+
+  .theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child .product-default {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .theme-version-4 .hero-banner_v3 .hero-wrapper {
+    min-height: 520px;
+    padding: 120px 0 100px;
+  }
+
+  .theme-version-4 .hero-banner_v3 .banner-content {
+    padding-left: 18px;
+    border-left-width: 5px;
+  }
+
+  .theme-version-4 .hero-banner_v3 .hero-bottom {
+    margin-top: -42px;
+  }
+
+  .theme-version-4 .banner-filter-form .grid .item:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid #e4e1db;
+  }
+
+  .theme-version-4 .featured-product .row > [class*="col-xl-4"]:first-child {
+    width: 100%;
+  }
+}

@@ -47,7 +47,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2472255881742374" crossorigin="anonymous"></script>
 </head>
 
-<body class="theme-color">
+<body class="theme-color theme-version-{{ (int) $basicInfo->theme_version }}">
   <!-- Preloader start -->
   @if ($basicInfo->preloader_status == 1)
     <div id="preLoader">
@@ -65,7 +65,7 @@
     @includeIf('frontend.partials.header.header-v1')
   @elseif ($basicInfo->theme_version == 2)
     @includeIf('frontend.partials.header.header-v2')
-  @elseif ($basicInfo->theme_version == 3)
+  @elseif (in_array((int) $basicInfo->theme_version, [3, 4], true))
     @includeIf('frontend.partials.header.header-v3')
   @endif
   <!-- Header-area end -->
