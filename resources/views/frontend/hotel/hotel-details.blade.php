@@ -146,7 +146,13 @@
                 </a>
               </li>
             </ul>
-
+            @if($userName == 'Admin' || $userName == 'admin' )
+            <div class="product_bottom pt-20 pb-20 px-10 border-top">
+                        <a class="btn btn-sm btn-primary radius-sm" href="https://dinksite.com/vendor/signup">
+                    Are you the Site owner? Register now
+                </a>
+                        </div>
+            @endif
           </div>
         </div>
       </section>

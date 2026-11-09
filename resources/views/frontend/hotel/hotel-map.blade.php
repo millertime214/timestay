@@ -32,7 +32,7 @@
   <!-- Page title end-->
 
   <!-- Listing-area start -->
-  <div class="listing-area hotels pt-100 pb-60">
+  <div class="listing-area hotels pt-60 pb-60">
     <div class="container">
       <div class="row gx-5">
         <div class="col-xl-3" data-aos="fade-up">

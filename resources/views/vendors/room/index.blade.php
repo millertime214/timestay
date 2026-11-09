@@ -282,6 +282,15 @@
                                     class="dropdown-item">
                                     {{ __('Edit') }}
                                   </a>
+                                  @if (!empty($room_content))
+                                    <button type="button" class="dropdown-item court-qr-button"
+                                      data-toggle="modal" data-target="#courtQrModal"
+                                      data-title="{{ $room_content->title }}"
+                                      data-court-url="{{ route('frontend.room.details', ['slug' => $room_content->slug, 'id' => $room->id]) }}"
+                                      data-qr-url="{{ route('vendor.room_management.qr_code', ['id' => $room->id]) }}">
+                                      <i class="fas fa-qrcode mr-1"></i> {{ __('QR Code') }}
+                                    </button>
+                                  @endif
                                   <form class="deleteForm d-block"
                                     action="{{ route('vendor.room_management.delete_room', ['id' => $room->id]) }}"
                                     method="post">
@@ -315,6 +324,38 @@
     </div>
   </div>
   <div id="razorPayForm"></div>
+  <div class="modal fade" id="courtQrModal" tabindex="-1" role="dialog" aria-labelledby="courtQrModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="courtQrModalLabel">{{ __('Court QR Code') }}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body text-center">
+          <h5 class="court-qr-title mb-3"></h5>
+          <img class="court-qr-image img-fluid border rounded p-2" width="320" height="320"
+            alt="{{ __('Court booking QR code') }}">
+          <p class="text-muted mt-3 mb-2">{{ __('Customers can scan this QR code to open the court booking page.') }}</p>
+          <input type="text" class="form-control court-qr-link" readonly aria-label="{{ __('Court booking link') }}">
+          <small class="court-qr-feedback d-block mt-2" role="status" aria-live="polite"></small>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a class="btn btn-primary court-qr-download" href="#" download>
+            <i class="fas fa-download mr-1"></i> {{ __('Download QR') }}
+          </a>
+          <button type="button" class="btn btn-secondary court-qr-copy">
+            <i class="fas fa-copy mr-1"></i> {{ __('Copy QR') }}
+          </button>
+          <button type="button" class="btn btn-success court-qr-share">
+            <i class="fas fa-share-alt mr-1"></i> {{ __('Share') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   @include('vendors.room.feature-payment')
 @endsection
 @section('script')
@@ -338,5 +379,100 @@
         $('#stripe-element').removeClass('d-none');
       })
     @endif
+  </script>
+  <script>
+    (function() {
+      const modal = document.getElementById('courtQrModal');
+      if (!modal) return;
+
+      const title = modal.querySelector('.court-qr-title');
+      const image = modal.querySelector('.court-qr-image');
+      const link = modal.querySelector('.court-qr-link');
+      const download = modal.querySelector('.court-qr-download');
+      const feedback = modal.querySelector('.court-qr-feedback');
+      const shareButton = modal.querySelector('.court-qr-share');
+
+      function showFeedback(message, isError) {
+        feedback.textContent = message;
+        feedback.className = 'court-qr-feedback d-block mt-2 ' + (isError ? 'text-danger' : 'text-success');
+      }
+
+      $(modal).on('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const qrUrl = button.getAttribute('data-qr-url');
+        title.textContent = button.getAttribute('data-title');
+        link.value = button.getAttribute('data-court-url');
+        image.src = qrUrl;
+        download.href = qrUrl + '?download=1';
+        feedback.textContent = '';
+        shareButton.style.display = navigator.share ? '' : 'none';
+      });
+
+      async function copyLink() {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(link.value);
+        } else {
+          link.select();
+          document.execCommand('copy');
+        }
+      }
+
+      modal.querySelector('.court-qr-copy').addEventListener('click', async function() {
+        try {
+          if (!navigator.clipboard || !window.ClipboardItem || !window.isSecureContext) {
+            await copyLink();
+            showFeedback(@json(__('QR image copying is not supported in this browser, so the booking link was copied instead.')));
+            return;
+          }
+
+          const svgBlob = await fetch(image.src).then(function(response) {
+            if (!response.ok) throw new Error('QR image could not be loaded.');
+            return response.blob();
+          });
+          const objectUrl = URL.createObjectURL(svgBlob);
+          const qrImage = new Image();
+          qrImage.src = objectUrl;
+          await qrImage.decode();
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 800;
+          canvas.height = 800;
+          const context = canvas.getContext('2d');
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(qrImage, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(objectUrl);
+
+          const pngBlob = await new Promise(function(resolve, reject) {
+            canvas.toBlob(function(blob) {
+              blob ? resolve(blob) : reject(new Error('QR image could not be copied.'));
+            }, 'image/png');
+          });
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+          showFeedback(@json(__('QR image copied. You can paste it into a social media post.')));
+        } catch (error) {
+          try {
+            await copyLink();
+            showFeedback(@json(__('Unable to copy the QR image, so the booking link was copied instead.')));
+          } catch (copyError) {
+            showFeedback(@json(__('Unable to copy automatically. Download the QR code or select the link above.')), true);
+          }
+        }
+      });
+
+      shareButton.addEventListener('click', async function() {
+        try {
+          await navigator.share({
+            title: title.textContent,
+            text: @json(__('Book this court online.')),
+            url: link.value
+          });
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            showFeedback(@json(__('Unable to open sharing. Copy the link instead.')), true);
+          }
+        }
+      });
+    })();
   </script>
 @endsection

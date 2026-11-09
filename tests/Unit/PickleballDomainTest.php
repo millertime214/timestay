@@ -44,6 +44,7 @@ class PickleballDomainTest extends TestCase
         $this->assertStringEndsWith('/site/7/contact', route('frontend.hotel.contact', ['id' => 7]));
         $this->assertStringEndsWith('/court/championship-court/11', route('frontend.room.details', ['championship-court', 11]));
         $this->assertStringEndsWith('/court/championship-court/11/availability', route('frontend.room.details.availability', ['championship-court', 11]));
+        $this->assertStringEndsWith('/vendor/rooms-management/court-qr-code/11', route('vendor.room_management.qr_code', ['id' => 11]));
         $this->assertStringEndsWith('/terms-and-conditions', route('terms_and_conditions'));
         $this->assertStringEndsWith('/vendor-site-agreement', route('vendor_site_agreement'));
         $this->assertStringEndsWith('/sitemap.xml', route('sitemap'));
@@ -220,6 +221,21 @@ class PickleballDomainTest extends TestCase
         $this->assertSame('vendor/reports/export', $exportRoute->uri());
         $this->assertContains('auth:vendor', $reportRoute->gatherMiddleware());
         $this->assertContains('auth:vendor', $exportRoute->gatherMiddleware());
+    }
+
+    public function test_vendor_court_qr_route_is_protected_and_qr_generation_is_available(): void
+    {
+        $qrRoute = Route::getRoutes()->getByName('vendor.room_management.qr_code');
+
+        $this->assertNotNull($qrRoute);
+        $this->assertContains('auth:vendor', $qrRoute->gatherMiddleware());
+
+        $result = (new \Endroid\QrCode\Writer\SvgWriter())->write(
+            \Endroid\QrCode\QrCode::create('https://example.test/court/championship-court/11')
+        );
+
+        $this->assertSame('image/svg+xml', $result->getMimeType());
+        $this->assertStringContainsString('<svg', $result->getString());
     }
 
     public function test_open_play_matchmaker_schema_and_vendor_routes_are_available(): void

@@ -152,7 +152,7 @@
   <!-- Page title end-->
 
   <!-- Listing-area start -->
-  <div class="listing-area pt-100 pb-60">
+  <div class="listing-area pt-50 pb-60">
     <div class="container">
       <div class="row gx-xl-5">
         <div class="col-12 order-first">

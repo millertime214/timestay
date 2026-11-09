@@ -32,9 +32,46 @@ use App\Models\RoomReview;
 use App\Models\Visitor;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Response;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\SvgWriter;
 
 class RoomController extends Controller
 {
+    public function qrCode(Request $request, $id)
+    {
+        $room = Room::with(['room_content' => function ($query) {
+            $query->select('id', 'room_id', 'slug', 'title', 'language_id')
+                ->orderByDesc('language_id');
+        }])
+            ->where('vendor_id', Auth::guard('vendor')->id())
+            ->findOrFail($id);
+
+        $content = $room->room_content->firstWhere('language_id', Language::where('is_default', 1)->value('id'))
+            ?? $room->room_content->first();
+
+        abort_if(empty($content) || empty($content->slug), 404);
+
+        $courtUrl = route('frontend.room.details', [
+            'slug' => $content->slug,
+            'id' => $room->id,
+        ]);
+
+        $qrCode = QrCode::create($courtUrl)
+            ->setErrorCorrectionLevel(ErrorCorrectionLevel::High)
+            ->setSize(600)
+            ->setMargin(24);
+        $result = (new SvgWriter())->write($qrCode);
+        $filename = 'court-' . $room->id . '-' . $content->slug . '-qr-code.svg';
+
+        return response($result->getString(), 200, [
+            'Content-Type' => $result->getMimeType(),
+            'Content-Disposition' => ($request->boolean('download') ? 'attachment' : 'inline') . '; filename="' . $filename . '"',
+            'Cache-Control' => 'private, max-age=3600',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function index(Request $request)
     {
         $information['currencyInfo'] = $this->getCurrencyInfo();

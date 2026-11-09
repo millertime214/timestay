@@ -146,6 +146,7 @@ Route::prefix('vendor')->middleware('auth:vendor', 'Demo', 'Deactive', 'email.ve
     Route::post('store', 'Vendor\RoomController@store')->name('vendor.room_management.store_room');
 
     Route::get('edit-room/{id}', 'Vendor\RoomController@edit')->name('vendor.room_management.edit_room');
+    Route::get('court-qr-code/{id}', 'Vendor\RoomController@qrCode')->name('vendor.room_management.qr_code');
     Route::post('update/{id}', 'Vendor\RoomController@update')->name('vendor.room_management.update_room')->middleware('packageLimitsCheck:room,update');
 
     Route::post('delete/{id}', 'Vendor\RoomController@delete')->name('vendor.room_management.delete_room');
