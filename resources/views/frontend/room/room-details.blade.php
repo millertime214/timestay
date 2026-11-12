@@ -137,7 +137,7 @@
 
   </script>
   <!-- listing-details-area start -->
-  <div class="listing-details-area pt-100 pb-60">
+  <div class="listing-details-area pt-40 pb-60">
     <div class="container">
       <div class="row gx-xl-5">
         <div class="col-lg-8">
@@ -339,7 +339,7 @@
   @if (count($rooms) > 0)
     <!-- <section class="product-area similar-product pb-75"> -->
       <div class="container">
-        <div class="section-title title-inline mb-50" data-aos="fade-up">
+        <div class="section-title title-inline mb-20" data-aos="fade-up">
           <h4 class="title mt-0">{{ __('More Courts') }} on {{ $roomContent->hoteltitle }} </h4>
           <!-- Slider navigation buttons -->
           <div class="slider-navigation">

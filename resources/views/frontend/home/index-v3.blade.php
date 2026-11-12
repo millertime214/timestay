@@ -251,6 +251,7 @@
                               </span>
                             </a>
                           </div>
+                          <div class="d-flex">
                           <div class="product_title">
                             <h5 class="title lc-1 mb-2">
                               <a href="{{ route('frontend.room.details', ['slug' => $room->slug, 'id' => $room->id]) }}"
@@ -260,6 +261,7 @@
                           <div class="rome-count">
                             <p>{{ __('Total Court') . ':' }}
                               {{ totalHotelRoom($room->hotel_id) }}</p>
+                          </div>
                           </div>
                           @php
                             $city = null;
