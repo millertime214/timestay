@@ -92,5 +92,6 @@
   .home-pickleball-guide__owner h3,.home-pickleball-guide__owner p{color:#fff}
   .home-pickleball-guide__owner>div{max-width:780px}
   .home-pickleball-guide__owner .btn{flex:0 0 auto}
-  @media(max-width:767px){.home-pickleball-guide__owner{align-items:flex-start;flex-direction:column;padding:28px}.home-pickleball-guide__owner .btn{width:100%}}
+  @media(max-width:767px){.home-pickleball-guide__owner{align-items:flex-start;flex-direction:column;padding:28px}
+  .home-pickleball-guide__owner .btn{width:100%}}
 </style>

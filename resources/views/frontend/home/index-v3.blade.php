@@ -67,7 +67,7 @@
                         <i class="far fa-calendar-alt"></i>
                       </div>
                       <input type="text" class="form-control " id="checkInDate" name="checkInDates"
-                        placeholder="MM/DD/YYYY"readonly />
+                        placeholder="MM/DD/YYYY" readonly />
                     </div>
                   </div>
                 </div>
@@ -79,7 +79,7 @@
                         <i class="far fa-clock"></i>
                       </div>
                       <input type="text" class="form-control " id="checkInTime" name="checkInTimes"
-                        placeholder="HH:MM:A" readonly />
+                        value="{{ now()->format('h') }}" placeholder="HH" readonly />
                     </div>
                   </div>
                 </div>
@@ -111,7 +111,8 @@
     @endforeach
   @endif
 
-  @include('frontend.home.partials.pickleball-guide')
+ 
+   @include('frontend.home.partials.home-intro')
   <!--city-area  start -->
   @if ($secInfo->city_section_status == 1)
     <section class="category-area category-area_v3 pt-100 pb-70">
@@ -251,17 +252,17 @@
                               </span>
                             </a>
                           </div>
-                          <div class="d-flex">
-                          <div class="product_title">
-                            <h5 class="title lc-1 mb-2">
-                              <a href="{{ route('frontend.room.details', ['slug' => $room->slug, 'id' => $room->id]) }}"
-                                target="_self" title="{{ __('Link') }}">{{ $room->title }}</a>
-                            </h5>
-                          </div>
-                          <div class="rome-count">
-                            <p>{{ __('Total Court') . ':' }}
-                              {{ totalHotelRoom($room->hotel_id) }}</p>
-                          </div>
+                          <div class="d-flex justify-content-between">
+                            <div class="product_title">
+                              <h5 class="title lc-1 mb-2">
+                                <a href="{{ route('frontend.room.details', ['slug' => $room->slug, 'id' => $room->id]) }}"
+                                  target="_self" title="{{ __('Link') }}">{{ $room->title }}</a>
+                              </h5>
+                            </div>
+                            <div class="rome-count">
+                              <p>{{ __('Total Court') . ':' }}
+                                {{ totalHotelRoom($room->hotel_id) }}</p>
+                            </div>
                           </div>
                           @php
                             $city = null;
@@ -278,7 +279,7 @@
                                 $country = App\Models\Location\Country::Where('id', $room->country_id)->first()->name;
                             }
                           @endphp
-                          <ul class="list-unstyled mt-15">
+                          <ul class="list-unstyled">
                             <li class="icon-start location mb-2 font-sm">
                               <i class="fal fa-map-marker-alt"></i>
                               <span>

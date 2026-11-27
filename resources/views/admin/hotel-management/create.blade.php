@@ -277,7 +277,9 @@
                                     class="form-control js-example-basic-single3" data-code="{{ $language->code }}">
                                     <option selected disabled>{{ __('Select Country') }}</option>
                                     @foreach ($Countries as $Country)
-                                      <option value="{{ $Country->id }}">{{ $Country->name }}</option>
+                                      <option value="{{ $Country->id }}" @if (old($language->code . '_country_id') == 63 ) selected @endif >
+                                        {{ $Country->name }}
+                                      </option>
                                     @endforeach
                                   </select>
                                 </div>
@@ -289,7 +291,7 @@
                               $totalState = $States->count();
                             @endphp
 
-                            @if ($totalState > 0)
+                            <!-- @if ($totalState > 0) -->
                               <div class="col-lg-4 {{ $language->code }}_hide_state d-none">
                                 <div class="form-group {{ $language->direction == 1 ? 'rtl text-right' : '' }}">
 
@@ -304,7 +306,7 @@
                                   </select>
                                 </div>
                               </div>
-                            @endif
+                            <!-- @endif -->
 
                             @php
                               $cities = App\Models\Location\City::where('language_id', $language->id)->get();

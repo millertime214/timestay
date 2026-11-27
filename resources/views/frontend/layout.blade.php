@@ -10,12 +10,12 @@
   @hasSection('metaKeywords')
     <meta name="keywords" content="@yield('metaKeywords')">
     <meta name="description" content="@yield('metaDescription')">
-@elseif(isset($hotel->title))
-    <meta name="keywords" content="{{ $hotel->title }} pickleball courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete city,pickleball courts near you,pickleball courts dumaguete">
+    @elseif(isset($hotel->title))
+    <meta name="keywords" content="{{ $hotel->title }} courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete city,pickleball courts near you,pickleball courts dumaguete">
       <meta name="description" content=" Discover {{ $hotel->title }} pickleball courts in Dumaguete City and book top-rated pickleball courts near you instantly. Reserve your spot, join pickleball open play matches, and elevate your game today!">
     @else
-    <meta name="keywords" content="Find Courts, pickleball courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete">
-      <meta name="description" content="Discover pickleball courts in Dumaguete City and book top-rated pickleball courts near you instantly. Reserve your spot, join pickleball open play matches, and elevate your game today!">
+    <meta name="keywords" content="Find Courts, courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete">
+    <meta name="description" content="Discover pickleball courts in Dumaguete City and book top-rated pickleball courts near you instantly. Reserve your spot, join pickleball open play matches, and elevate your game today!">
     @endif
 
  
@@ -27,15 +27,25 @@
   <meta property="og:title" content="Find Courts @ Dinksite" />
    @endif
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dinksite.com" />
+  
+  <meta property="og:site_name" content="{{ $websiteInfo->website_title }}" />
+  
   @if(isset($hotel->logo))
+      <link rel="canonical" href="https://dinksite.com/site" />
        <meta property="og:image" content="{{ asset('assets/img/hotel/logo/' . $hotel->logo) }}" />
+       <meta property="og:description" content="{{ strip_tags($hotel->description) }}" />
+       <meta property="og:url" content="{{ url()->current() }}" />
   @else
   <meta property="og:image" content="{{ asset('assets/img/og-image.png') }}" />
+   <meta property="og:description" content="Find Courts, courts booking, rent pickleball court, find pickleball courts, book court online, pickleball venues,pickle courts dumaguete" />
+    <meta property="og:url" content="{{ url()->current()}}" />
+   
+   <link rel="canonical" href="https://dinksite.com/{{ request()->path() }}" />
+   
   @endif
-  <meta property="og:site_name" content="{{ $websiteInfo->website_title }}" />
-  <meta property="og:description" content="@yield('metaDescription')" />
-  <link rel="canonical" href="https://dinksite.com" />
+   <meta property="og:image:width" content="300px" />
+    <meta property="og:image:height" content="300px" />
+  <!-- <link rel="canonical" href="https://dinksite.com" /> -->
   {{-- title --}}
   <title>@yield('pageHeading') {{ '| ' . $websiteInfo->website_title }}</title>
   {{-- fav icon --}}

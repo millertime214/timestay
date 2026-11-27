@@ -153,6 +153,7 @@ Route::prefix('vendor')->middleware('auth:vendor', 'Demo', 'Deactive', 'email.ve
     Route::post('bulk_delete', 'Vendor\RoomController@bulkDelete')->name('vendor.room_management.bulk_delete.room');
     Route::post('update-status', 'Vendor\RoomController@updateStatus')->name('vendor.room_management.update_room_status');
     Route::get('manage-additional-service/{id}', 'Vendor\RoomController@manageAdditionalService')->name('vendor.room_management.manage_additional_service');
+    Route::post('store-additional-service/{id}', 'Vendor\RoomController@storeAdditionalService')->name('vendor.room_management.store_additional_service')->middleware('packageLimitsCheck:hotel,update');
     Route::post('upadte-additional-service/{id}', 'Vendor\RoomController@updateAdditionalService')->name('vendor.room_management.update_additional_service')->middleware('packageLimitsCheck:hotel,update');
     Route::post('aminitie/cng', 'Vendor\RoomController@amenitiesUpdate')->name('vendor.room_management.update_amenities');
 

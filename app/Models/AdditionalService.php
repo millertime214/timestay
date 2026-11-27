@@ -9,7 +9,13 @@ class AdditionalService extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'vendor_id',
         'status',
         'serial_number',
     ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
 }

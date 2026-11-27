@@ -34,6 +34,10 @@ class ContactController extends Controller
 
 	public function sendMail(MailFromUserRequest $request)
 	{
+		if ($request->honey_pot != '') {
+			Session::flash('error', 'Something went wrong.');
+			return back();
+		}
 		$info = DB::table('basic_settings')
 		->select('website_title', 'smtp_status', 'smtp_host', 'smtp_port', 'encryption', 'smtp_username', 'smtp_password', 'from_mail', 'from_name', 'to_mail')
 		->first();
@@ -41,7 +45,9 @@ class ContactController extends Controller
 		$to = $info->to_mail;
 		$subject = $request->subject;
 
-		$message = '<p>A new quote request has been sent.<br/><strong>Client Name: </strong>' . $name . '<br/><strong>Client Mail: </strong>' . $request->email . '</p><p>Message : ' . nl2br($request->message)  . '</p>';
+
+
+		$message = '<p>A new message from contact us form has been sent.<br/><strong>Client Name: </strong>' . $name . '<br/><strong>Client Mail: </strong>' . $request->email . '</p><p>Message : ' . nl2br($request->message)  . '</p>';
 
 		if ($info->smtp_status == 1) {
 			try {

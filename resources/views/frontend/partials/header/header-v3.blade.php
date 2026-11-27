@@ -54,7 +54,7 @@
                   <i class="fal fa-user-circle"></i>
                   <span>
                     @if (!Auth::guard('web')->check())
-                      {{ __('Customer') }}
+                      {{ __('Player') }}
                     @else
                       {{ Auth::guard('web')->user()->username }}
                     @endif

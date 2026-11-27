@@ -127,6 +127,7 @@
               @endif
 
               <div class="col-md-12">
+                <input type="hidden" name="honey_pot" value="">
                 <button class="btn btn-lg btn-primary radius-sm" type="submit" aria-label="Send Message">
                   {{ __('Send Message') }}</button>
               </div>

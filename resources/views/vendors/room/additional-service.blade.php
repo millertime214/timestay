@@ -77,6 +77,36 @@
           @endif
         </div>
         <div class="card-body pt-5 pb-3">
+          <div class="row justify-content-center mb-4">
+            <div class="col-lg-8">
+              <h5>{{ __('Add a Service for this Court') }}</h5>
+              <p class="text-muted">{{ __('Services you create are private to your vendor account and are added to this court immediately.') }}</p>
+              <form action="{{ route('vendor.room_management.store_additional_service', $room_id) }}" method="POST">
+                @csrf
+                <div class="row align-items-end">
+                  <div class="col-md-5 form-group">
+                    <label>{{ __('Service Name') . '*' }}</label>
+                    <input type="text" name="title" class="form-control" value="{{ old('title') }}" required maxlength="255">
+                    @error('title')<p class="text-danger mb-0 mt-1">{{ $message }}</p>@enderror
+                  </div>
+                  <div class="col-md-3 form-group">
+                    <label>{{ __('Price') . '*' }} ({{ $settings->base_currency_text }})</label>
+                    <input type="number" name="price" class="form-control" value="{{ old('price') }}" required min="0" step="0.01">
+                    @error('price')<p class="text-danger mb-0 mt-1">{{ $message }}</p>@enderror
+                  </div>
+                  <div class="col-md-2 form-group">
+                    <label>{{ __('Order') }}</label>
+                    <input type="number" name="serial_number" class="form-control" value="{{ old('serial_number', 0) }}" min="0">
+                    @error('serial_number')<p class="text-danger mb-0 mt-1">{{ $message }}</p>@enderror
+                  </div>
+                  <div class="col-md-2 form-group">
+                    <button type="submit" class="btn btn-success btn-block">{{ __('Add') }}</button>
+                  </div>
+                </div>
+              </form>
+              <hr>
+            </div>
+          </div>
           <div class="row justify-content-center">
             <div class="col-lg-8">
               <div class="alert alert-danger pb-1 dis-none" id="commonFormErrors">

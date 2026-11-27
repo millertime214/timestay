@@ -69,7 +69,7 @@
                   <div class="form-group mb-30">
                     <label for="" class="mb-1">{{ __('Username') . ' *' }}</label>
                     <input type="text" class="form-control" placeholder="{{ __('Username') }}" name="username"
-                      value="{{ old('username') ? old('username') : Auth::guard('web')->user()->username }}">
+                      value="{{ old('username') ? old('username') : Auth::guard('web')->user()->username }}" readonly>
                     @error('username')
                       <p class="text-danger mt-1">{{ $message }}</p>
                     @enderror

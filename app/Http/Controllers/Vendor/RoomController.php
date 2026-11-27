@@ -32,6 +32,7 @@ use App\Models\RoomReview;
 use App\Models\Visitor;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\DB;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
@@ -464,7 +465,8 @@ class RoomController extends Controller
 
     public function manageAdditionalService(Request $request, $id)
     {
-        $information['room'] =  Room::findorfail($id);
+        $vendorId = Auth::guard('vendor')->id();
+        $information['room'] = Room::where('vendor_id', $vendorId)->findOrFail($id);
 
         $information['room_id'] = $id;
         $information['specifications'] = HotelCounter::where('hotel_id', $id)->get();
@@ -474,23 +476,91 @@ class RoomController extends Controller
 
         $information['services'] = AdditionalService::join('additional_service_contents', 'additional_services.id', '=', 'additional_service_contents.additional_service_id')
             ->Where('additional_service_contents.language_id', $language->id)
+            ->where(function ($query) use ($vendorId) {
+                $query->whereNull('additional_services.vendor_id')
+                    ->orWhere('additional_services.vendor_id', $vendorId);
+            })
             ->select('additional_services.id as id', 'additional_services.status', 'additional_service_contents.title', 'additional_services.serial_number')
+            ->orderBy('additional_services.serial_number')
             ->get();
 
         return view('vendors.room.additional-service', $information);
     }
 
+    public function storeAdditionalService(Request $request, $id)
+    {
+        $vendorId = Auth::guard('vendor')->id();
+        $room = Room::where('vendor_id', $vendorId)->findOrFail($id);
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'serial_number' => 'nullable|integer|min:0',
+        ]);
+
+        $duplicate = AdditionalService::join('additional_service_contents', 'additional_services.id', '=', 'additional_service_contents.additional_service_id')
+            ->where('additional_services.vendor_id', $vendorId)
+            ->where('additional_service_contents.title', $validated['title'])
+            ->exists();
+
+        if ($duplicate) {
+            return redirect()->back()->withErrors([
+                'title' => __('You already have an additional service with this name.'),
+            ])->withInput();
+        }
+
+        DB::transaction(function () use ($validated, $vendorId, $room) {
+            $service = AdditionalService::create([
+                'vendor_id' => $vendorId,
+                'status' => 1,
+                'serial_number' => $validated['serial_number'] ?? 0,
+            ]);
+
+            foreach (Language::all() as $language) {
+                AdditionalServiceContent::create([
+                    'language_id' => $language->id,
+                    'additional_service_id' => $service->id,
+                    'title' => $validated['title'],
+                ]);
+            }
+
+            $services = json_decode($room->additional_service, true) ?: [];
+            $services[$service->id] = $validated['price'];
+            $room->additional_service = json_encode($services);
+            $room->save();
+        });
+
+        return redirect()->back()->with('success', __('New service added successfully') . '!');
+    }
+
     public function updateAdditionalService(Request $request, $id)
     {
+        $vendorId = Auth::guard('vendor')->id();
         $vendorLangCode = Auth::guard('vendor')->user()->code;
 
-        $language = Language::Where('code', $vendorLangCode)->first();
+        $language = Language::Where('code', $vendorLangCode)->firstOrFail();
 
-        $room = Room::where('id', $id)->first();
+        $room = Room::where('vendor_id', $vendorId)->findOrFail($id);
 
-        if ($request->checkbox) {
+        $request->validate([
+            'checkbox' => 'nullable|array',
+            'checkbox.*' => 'integer|distinct',
+        ]);
+
+        $selectedServiceIds = collect($request->input('checkbox', []))->map(fn ($serviceId) => (int) $serviceId);
+        $allowedServiceIds = AdditionalService::whereIn('id', $selectedServiceIds)
+            ->where(function ($query) use ($vendorId) {
+                $query->whereNull('vendor_id')->orWhere('vendor_id', $vendorId);
+            })
+            ->pluck('id');
+
+        if ($selectedServiceIds->diff($allowedServiceIds)->isNotEmpty()) {
+            abort(403);
+        }
+
+        if ($selectedServiceIds->isNotEmpty()) {
             $data = [
-                'checkbox' => $request->checkbox,
+                'checkbox' => $selectedServiceIds,
             ];
 
             $additional = [];
@@ -530,7 +600,7 @@ class RoomController extends Controller
                 $additional = null;
             }
 
-            $room->additional_service = $additional;
+            $room->additional_service = json_encode($additional);
         } else {
             $room->additional_service = null;
         }

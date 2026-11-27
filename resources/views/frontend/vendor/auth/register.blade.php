@@ -42,8 +42,11 @@
                   <label for="username" class="form-label font-sm">{{ __('Username') }}<span
                       class="color-red">*</span></label>
                   <input type="text" class="form-control" name="username" value="{{ old('username') }}"
-                    placeholder="{{ __('Username') }}" required>
+                    placeholder="{{ __('Username') }}" maxlength="16" pattern="\S{1,16}"
+                    oninput="this.value = this.value.replace(/\s/g, '').slice(0, 16)" required>
+                    <p class="text-muted mt-1 font-sm">{{ __('Username must be 1-16 characters long and cannot contain spaces.') }}</p>
                   @error('username')
+                  
                     <p class="text-danger mt-2">{{ $message }}</p>
                   @enderror
                 </div>

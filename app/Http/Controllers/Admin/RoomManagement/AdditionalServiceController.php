@@ -22,6 +22,7 @@ class AdditionalServiceController extends Controller
 
         $information['services'] = AdditionalService::join('additional_service_contents', 'additional_services.id', '=', 'additional_service_contents.additional_service_id')
             ->Where('additional_service_contents.language_id', $language->id)
+            ->whereNull('additional_services.vendor_id')
             ->select('additional_services.id as id', 'additional_services.status', 'additional_service_contents.title', 'additional_services.serial_number')
             ->orderby('additional_services.id','desc')
             ->get();
